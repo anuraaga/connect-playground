@@ -1,0 +1,24 @@
+# Node / Next.js
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Go — `go build` in auth/ emits a binary named after the dir
+/auth/auth
+
+# Env
+.env
+.env.*
+!.env.example
+.envrc
+
+# OS
+.DS_Store

@@ -1,0 +1,47 @@
+name: connect-playground
+
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+    post_start:
+      - command: ["ollama", "pull", "qwen2.5:0.5b"]
+    healthcheck:
+      test: ["CMD", "ollama", "show", "qwen2.5:0.5b"]
+      interval: 5s
+      timeout: 5s
+      retries: 120
+
+  auth:
+    build: ./auth
+    ports:
+      - "8081:8081"
+
+  eliza:
+    build: ./eliza
+    environment:
+      AUTH_URL: http://auth:8081
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:0.5b
+    ports:
+      - "8080:8080"
+    depends_on:
+      auth:
+        condition: service_started
+      ollama:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      AUTH_URL: http://auth:8081
+      ELIZA_URL: http://eliza:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth
+      - eliza
+
+volumes:
+  ollama:

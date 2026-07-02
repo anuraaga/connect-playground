@@ -1,0 +1,10 @@
+# Codegen for the Frontend API — the BFF's own browser-facing contract. Only
+# the frontend consumes it (the BFF serves it, the browser calls it), so it
+# generates a single TypeScript SDK. Run `buf generate` from this directory.
+version: v2
+plugins:
+  - remote: buf.build/bufbuild/es
+    out: src/gen
+    opt:
+      - target=ts
+      - import_extension=none

@@ -1,0 +1,46 @@
+#:schema https://json.schemastore.org/partial-poe.json
+#:tombi schema.strict = false
+
+[tasks.check]
+help = "Run all checks (lint + tests)"
+sequence = ["lint", "test"]
+
+[tasks.format]
+help = "Apply all possible auto-formatting"
+sequence = ["format-python", "format-toml"]
+
+[tasks.format-python]
+help = "Auto-format and auto-fix Python files"
+sequence = [
+  { cmd = "ruff check --fix --unsafe-fixes --exit-zero" },
+  { cmd = "ruff format" },
+]
+
+[tasks.format-toml]
+help = "Auto-format TOML files"
+cmd = "tombi format"
+
+[tasks.lint]
+help = "Run all linters"
+sequence = ["lint-python", "lint-toml", "lint-types"]
+
+[tasks.lint-python]
+help = "Lint Python files"
+sequence = [{ cmd = "ruff check" }, { cmd = "ruff format --check" }]
+
+[tasks.lint-toml]
+help = "Lint TOML files"
+cmd = "tombi lint"
+
+[tasks.lint-types]
+help = "Type-check Python files"
+cmd = "ty check ."
+
+[tasks.test]
+help = "Run unit tests"
+cmd = "pytest"
+
+[tasks.run]
+help = "Serve the Eliza ASGI app with uvicorn on $PORT (default 8080)"
+cmd = "uvicorn eliza.app:app --host 127.0.0.1 --port ${PORT}"
+env = { PORT = "8080" }

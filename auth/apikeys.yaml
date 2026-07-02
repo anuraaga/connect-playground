@@ -1,0 +1,23 @@
+# API keys for the demo, read at startup by the Go auth service. The map key is
+# the raw API key string sent by clients in the Authorization header; the value
+# is the profile that AuthService.Authenticate returns for it.
+#
+# This file stands in for a real identity store. It is the only place keys are
+# defined — every service authenticates by calling the auth service, never by
+# reading this file.
+keys:
+  "sk-ada":
+    id: "user_ada"
+    display_name: "Ada"
+    avatar_url: "🧮"
+    tagline: "a precise, analytical mind who likes to ask why"
+  "sk-alan":
+    id: "user_alan"
+    display_name: "Alan"
+    avatar_url: "🧩"
+    tagline: "a curious tinkerer who enjoys puzzles and machines"
+  "sk-grace":
+    id: "user_grace"
+    display_name: "Grace"
+    avatar_url: "⚓"
+    tagline: "a pragmatic problem-solver who hates wasted effort"

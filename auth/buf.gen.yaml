@@ -1,0 +1,30 @@
+# Codegen for the auth API. The auth service owns this contract and ships the
+# SDKs its consumers need: Go for its own server, Python for the eliza service
+# (which calls it), and TypeScript for the frontend BFF (which calls it). Run
+# `buf generate` from this directory.
+version: v2
+plugins:
+  # Go — the auth service's own implementation and types. The M option sets the
+  # Go import path as a plugin parameter (no go_package in the .proto, no
+  # managed-mode descriptor rewrite), so the Python/TS descriptors stay clean.
+  - remote: buf.build/protocolbuffers/go
+    out: internal/gen
+    opt:
+      - paths=source_relative
+      - Mplayground/auth/v1/auth.proto=connectrpc.com/playground/auth/internal/gen/playground/auth/v1;authv1
+  - remote: buf.build/connectrpc/go
+    out: internal/gen
+    opt:
+      - paths=source_relative
+      - Mplayground/auth/v1/auth.proto=connectrpc.com/playground/auth/internal/gen/playground/auth/v1;authv1
+  # Python — the eliza service's auth client.
+  - remote: buf.build/bufbuild/py
+    out: ../eliza/src/eliza/gen
+  - remote: buf.build/connectrpc/py
+    out: ../eliza/src/eliza/gen
+  # TypeScript — the frontend BFF's auth client.
+  - remote: buf.build/bufbuild/es
+    out: ../frontend/src/gen
+    opt:
+      - target=ts
+      - import_extension=none

@@ -1,0 +1,49 @@
+// Copyright 2026 The Connect Playground Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package playground.auth.v1;
+
+// AuthService resolves API keys into caller profiles.
+service AuthService {
+  // Authenticate resolves the caller's profile from the API key carried in the
+  // request's Authorization header. It returns CodeUnauthenticated when the key
+  // is unknown.
+  rpc Authenticate(AuthenticateRequest) returns (AuthenticateResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+// A request for AuthService.Authenticate. The actual authenticated payload
+// is the Authorization header.
+message AuthenticateRequest {}
+
+// A response for AuthService.Authenticate.
+message AuthenticateResponse {
+  // The identity resolved from the API key.
+  Profile profile = 1;
+}
+
+// The public identity of an authenticated caller.
+message Profile {
+  // The stable, opaque identifier for the caller.
+  string id = 1;
+  // The caller's human-readable name, shown in the UI and used by Eliza to address the caller.
+  string display_name = 2;
+  // An emoji or image URL rendered in the UI's profile badge.
+  string avatar_url = 3;
+  // A short hint about the caller that Eliza folds into its prompt to personalize replies.
+  string tagline = 4;
+}

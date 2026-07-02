@@ -1,0 +1,16 @@
+# Codegen for the Eliza API. The eliza service owns this contract and ships the
+# SDKs its consumers need: Python for its own server, and TypeScript for the
+# frontend BFF (which calls it). Run `buf generate` from this directory.
+version: v2
+plugins:
+  # Python — the eliza service's own implementation and types.
+  - remote: buf.build/bufbuild/py
+    out: src/eliza/gen
+  - remote: buf.build/connectrpc/py
+    out: src/eliza/gen
+  # TypeScript — the frontend BFF's Eliza client.
+  - remote: buf.build/bufbuild/es
+    out: ../frontend/src/gen
+    opt:
+      - target=ts
+      - import_extension=none
